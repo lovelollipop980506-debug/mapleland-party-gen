@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>메이플랜드 파티 구인 생성기</title>
+    <meta name="description" content="메이플랜드 사냥터 파티 구인글을 위한 빠르고 간편한 생성기">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="background-orb orb-1"></div>
+    <div class="background-orb orb-2"></div>
+
+    <main class="container">
+        <header class="header">
+            <div class="logo-container">
+                <span class="logo-icon">🍁</span>
+                <h1>MapleLand Gen</h1>
+            </div>
+            <p class="subtitle">프리미엄 사냥터 구인글 생성기</p>
+        </header>
+
+        <div class="card glass-panel">
+            <div class="tab-header">
+                <div class="tab-nav">
+                    <button class="tab-btn active" onclick="switchTab(1)">파티 구인</button>
+                    <button class="tab-btn" onclick="switchTab(2)">인사/홍보</button>
+                    <button class="tab-btn" onclick="switchTab(3)">메모</button>
+                </div>
+                <button class="btn btn-save-header" onclick="saveData()">
+                    <span class="icon">💾</span> 임시 저장
+                </button>
+            </div>
+
+            <!-- TAB 1: Party Generator -->
+            <div id="tab-1" class="tab-content active">
+                <section class="settings-section">
+                    <div class="form-grid header-grid">
+                        <div class="form-group">
+                            <label for="map-name">사냥터 이름</label>
+                            <input type="text" id="map-name" value="위용둥" placeholder="예: 위용둥, 로미오">
+                        </div>
+                        <div class="form-group">
+                            <label for="party-size">파티 인원</label>
+                            <input type="number" id="party-size" value="6" min="1" max="30">
+                        </div>
+                    </div>
+                </section>
+
+                <section class="members-section">
+                    <h3>파티원 구성</h3>
+                    <div class="members-grid" id="members-grid">
+                        <!-- Row 1 -->
+                        <div class="member-row">
+                            <div class="status-col">
+                                <label class="switch-status" title="상태 변경 (구인중/완료)">
+                                    <input type="checkbox" class="status-check">
+                                    <span class="status-indicator"></span>
+                                </label>
+                            </div>
+                            <div class="input-col"><input type="text" class="spot-input" placeholder="자리 (예: 옥상)"
+                                    value="옥상"></div>
+                            <div class="input-col"><input type="text" class="level-input" placeholder="Lv" value="132">
+                            </div>
+                            <div class="input-col"><input type="text" class="job-input" placeholder="직업 (예: 나로)"
+                                    value="나로"></div>
+                            <div class="input-col"><input type="text" class="fee-input" placeholder="지원금/비고" value="70">
+                            </div>
+                        </div>
+
+                        <!-- Row 2 -->
+                        <div class="member-row">
+                            <div class="status-col">
+                                <label class="switch-status">
+                                    <input type="checkbox" class="status-check">
+                                    <span class="status-indicator"></span>
+                                </label>
+                            </div>
+                            <div class="input-col"><input type="text" class="spot-input" placeholder="자리" value="경심">
+                            </div>
+                            <div class="input-col"><input type="text" class="level-input" placeholder="Lv" value="">
+                            </div>
+                            <div class="input-col"><input type="text" class="job-input" placeholder="직업" value=""></div>
+                            <div class="input-col"><input type="text" class="fee-input" placeholder="지원금/비고"
+                                    value="150지원"></div>
+                        </div>
+
+                        <!-- Row 3 -->
+                        <div class="member-row">
+                            <div class="status-col">
+                                <label class="switch-status">
+                                    <input type="checkbox" class="status-check">
+                                    <span class="status-indicator"></span>
+                                </label>
+                            </div>
+                            <div class="input-col"><input type="text" class="spot-input" placeholder="자리" value="좌2">
+                            </div>
+                            <div class="input-col"><input type="text" class="level-input" placeholder="Lv" value="">
+                            </div>
+                            <div class="input-col"><input type="text" class="job-input" placeholder="직업" value=""></div>
+                            <div class="input-col"><input type="text" class="fee-input" placeholder="지원금/비고"
+                                    value="50+50"></div>
+                        </div>
+
+                        <!-- Row 4 -->
+                        <div class="member-row">
+                            <div class="status-col">
+                                <label class="switch-status">
+                                    <input type="checkbox" class="status-check">
+                                    <span class="status-indicator"></span>
+                                </label>
+                            </div>
+                            <div class="input-col"><input type="text" class="spot-input" placeholder="자리" value="우2">
+                            </div>
+                            <div class="input-col"><input type="text" class="level-input" placeholder="Lv" value="">
+                            </div>
+                            <div class="input-col"><input type="text" class="job-input" placeholder="직업" value=""></div>
+                            <div class="input-col"><input type="text" class="fee-input" placeholder="지원금/비고"
+                                    value="20or30지원"></div>
+                        </div>
+
+                        <!-- Row 5 -->
+                        <div class="member-row">
+                            <div class="status-col">
+                                <label class="switch-status">
+                                    <input type="checkbox" class="status-check">
+                                    <span class="status-indicator"></span>
+                                </label>
+                            </div>
+                            <div class="input-col"><input type="text" class="spot-input" placeholder="자리" value="좌1">
+                            </div>
+                            <div class="input-col"><input type="text" class="level-input" placeholder="Lv" value="">
+                            </div>
+                            <div class="input-col"><input type="text" class="job-input" placeholder="직업" value=""></div>
+                            <div class="input-col"><input type="text" class="fee-input" placeholder="지원금/비고"
+                                    value="30+20"></div>
+                        </div>
+
+                        <!-- Row 6 -->
+                        <div class="member-row">
+                            <div class="status-col">
+                                <label class="switch-status">
+                                    <input type="checkbox" class="status-check">
+                                    <span class="status-indicator"></span>
+                                </label>
+                            </div>
+                            <div class="input-col"><input type="text" class="spot-input" placeholder="자리" value="우1">
+                            </div>
+                            <div class="input-col"><input type="text" class="level-input" placeholder="Lv" value="">
+                            </div>
+                            <div class="input-col"><input type="text" class="job-input" placeholder="직업" value=""></div>
+                            <div class="input-col"><input type="text" class="fee-input" placeholder="지원금/비고"
+                                    value="50지원"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="preview-section">
+                    <div class="preview-header">
+                        <h2>생성된 구인글</h2>
+                    </div>
+
+                    <div class="preview-box" id="preview-area" contenteditable="true"></div>
+
+                    <div class="action-buttons">
+                        <button class="btn btn-primary" onclick="copyToClipboard('preview-area')">
+                            <span class="icon">📋</span> 복사하기
+                        </button>
+                    </div>
+                </section>
+            </div>
+
+            <!-- TAB 2: Greeting Generator -->
+            <div id="tab-2" class="tab-content">
+                <section class="input-section">
+                    <div class="form-group">
+                        <label for="channel-name">채널 이름</label>
+                        <input type="text" id="channel-name" placeholder="예: R - 74" value="R - 74">
+                    </div>
+                    <div class="form-group">
+                        <label for="location-desc">위치 설명</label>
+                        <input type="text" id="location-desc" placeholder="예: 맨 우측 중간" value="맨 우측 중간">
+                    </div>
+                    <div class="form-group">
+                        <label for="user-nickname">인게임 닉네임</label>
+                        <input type="text" id="user-nickname" placeholder="예: 0000깡숙" value="0000깡숙">
+                    </div>
+                </section>
+
+                <section class="preview-section">
+                    <div class="preview-header">
+                        <h2>생성된 홍보글 ❤️</h2>
+                    </div>
+                    <div class="preview-box" id="preview-area-2" contenteditable="true"></div>
+
+                    <div class="action-buttons">
+                        <button class="btn btn-primary" onclick="copyToClipboard('preview-area-2')">
+                            <span class="icon">📋</span> 복사하기
+                        </button>
+                    </div>
+                </section>
+            </div>
+
+            <!-- TAB 3: Memo -->
+            <div id="tab-3" class="tab-content">
+                <section class="memo-section">
+                    <h3>자유 메모</h3>
+                    <div class="memo-grid">
+                        <div class="memo-row">
+                            <button class="btn-copy-small" onclick="copyMemo(0)" title="복사">📋</button>
+                            <input type="text" class="memo-input" placeholder="메모 1">
+                        </div>
+                        <div class="memo-row">
+                            <button class="btn-copy-small" onclick="copyMemo(1)" title="복사">📋</button>
+                            <input type="text" class="memo-input" placeholder="메모 2">
+                        </div>
+                        <div class="memo-row">
+                            <button class="btn-copy-small" onclick="copyMemo(2)" title="복사">📋</button>
+                            <input type="text" class="memo-input" placeholder="메모 3">
+                        </div>
+                        <div class="memo-row">
+                            <button class="btn-copy-small" onclick="copyMemo(3)" title="복사">📋</button>
+                            <input type="text" class="memo-input" placeholder="메모 4">
+                        </div>
+                        <div class="memo-row">
+                            <button class="btn-copy-small" onclick="copyMemo(4)" title="복사">📋</button>
+                            <input type="text" class="memo-input" placeholder="메모 5">
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>© 2025 MapleLand Gen. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
